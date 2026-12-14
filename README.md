@@ -28,6 +28,10 @@ Run only a specific lesson. The runner accepts either a one- or two-digit lesson
 
 On Windows, run the commands in WSL or Git Bash.
 
+## Formatting
+
+JavaScript uses Allman brace style and is formatted on save in VS Code. Run `npm run format` to format the project files from the command line.
+
 ## Project Structure
 
 - `main.js` - the JavaScript program executed for each test.

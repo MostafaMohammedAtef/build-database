@@ -1,0 +1,12 @@
+{
+  "name": "build-database",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write \"**/*.{json,md}\" && js-beautify --replace main.js",
+    "format:check": "prettier --check \"**/*.{json,md}\" && node -e \"const fs=require('fs');const source=fs.readFileSync('main.js','utf8');const config=JSON.parse(fs.readFileSync('.jsbeautifyrc','utf8'));if(require('js-beautify').js(source,config)!==source){console.error('main.js is not formatted');process.exit(1)}\""
+  },
+  "devDependencies": {
+    "js-beautify": "^1.15.4",
+    "prettier": "^3.7.4"
+  }
+}

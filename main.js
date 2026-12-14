@@ -66,20 +66,16 @@ function tokenize(line)
       {
         break;
       }
-      else if (OPERATORS.has(c))
+      else if (["!=", "<>", "<=", ">="].includes(line.slice(i, i + 2)))
       {
         const pair = line.slice(i, i + 2);
-
-        if (["!=", "<>", "<=", ">="].includes(pair))
-        {
-          toks.push([OPERATOR, pair]);
-          i += 2;
-        }
-        else
-        {
-          toks.push([OPERATOR, c]);
-          i++;
-        }
+        toks.push([OPERATOR, pair]);
+        i += 2;
+      }
+      else if (OPERATORS.has(c) && c.length === 1)
+      {
+        toks.push([OPERATOR, c]);
+        i++;
       }
       else if (isAlpha(c))
       {
